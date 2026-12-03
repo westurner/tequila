@@ -962,7 +962,7 @@ def benchmark_dense_expectation_scaling(
             active_backends = list(backends)
         else:
             active_backends = ["signals"]
-            for cand in ("qulacs", "cirq", "qiskit"):
+            for cand in ("qulacs", "cudaq", "cirq", "qiskit"):
                 if cand in tq.INSTALLED_SIMULATORS:
                     if cand in ("cirq", "qiskit") and n_qubits > 16:
                         continue
@@ -1114,7 +1114,7 @@ def benchmark_dense_memory_wall_limit(
         qubits_list = list(DEFAULT_MEMORY_WALL_QUBITS)
     if backends is None:
         backends = [
-            b for b in ("signals", "qulacs") if b in tq.INSTALLED_SIMULATORS
+            b for b in ("signals", "qulacs", "cudaq") if b in tq.INSTALLED_SIMULATORS
         ]
 
     mw_summary = ", ".join(
@@ -1305,11 +1305,12 @@ def benchmark_plucker_hcb_chemistry_scaling(
             active_backends = list(backends)
         else:
             active_backends = ["signals"]
-            if (
-                n_orb <= max_dense_qubits_other_backends
-                and "qulacs" in tq.INSTALLED_SIMULATORS
-            ):
-                active_backends.append("qulacs")
+            for cand in ("qulacs", "cudaq"):
+                if (
+                    n_orb <= max_dense_qubits_other_backends
+                    and cand in tq.INSTALLED_SIMULATORS
+                ):
+                    active_backends.append(cand)
             if n_orb <= 18:
                 for cand in ("cirq", "qiskit"):
                     if cand in tq.INSTALLED_SIMULATORS:
@@ -1508,7 +1509,7 @@ def benchmark_vqe_optimization_and_wavefunction(
     if backends is None:
         backends = [
             b
-            for b in ("signals", "qulacs", "cirq", "symbolic", "qiskit")
+            for b in ("signals", "qulacs", "cudaq", "cirq", "symbolic", "qiskit")
             if b in tq.INSTALLED_SIMULATORS
         ]
 
@@ -1943,7 +1944,7 @@ def build_arg_parser():
         description=(
             "Run head-to-head quantum simulation and high-n scaling benchmarks "
             "for the Tequila Rust/PyO3 ('signals' / 'grassmann') backend against "
-            "qulacs, cirq, qiskit, and symbolic."
+            "qulacs, cudaq, cirq, qiskit, and symbolic."
         ),
     )
     parser.add_argument(
@@ -1961,7 +1962,7 @@ def build_arg_parser():
         "--backends",
         type=str,
         default=None,
-        help="Comma-separated list of Tequila backends to benchmark (e.g. 'signals,qulacs,cirq,qiskit').",
+        help="Comma-separated list of Tequila backends to benchmark (e.g. 'signals,qulacs,cudaq,cirq,qiskit').",
     )
     parser.add_argument(
         "--qubits",
