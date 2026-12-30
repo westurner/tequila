@@ -292,9 +292,9 @@ class BackendCircuit:
 
         Parameters
         ----------
-        abstract_circuit: QCircuit:
+        abstract_circuit: QCircuit
             the circuit to build in the backend
-        circuit: BackendCircuitType (optional):
+        circuit: BackendCircuitType (optional)
             Add to this already initialized circuit (not all backends support + operation)
         args
         kwargs
@@ -389,7 +389,7 @@ class BackendCircuit:
         ----------
         variables:
             the parameters with which to simulate the circuit.
-        initial_state: Default = 0:
+        initial_state: Default = 0
             one of several types; determines the base state onto which the circuit is applied.
             Default: the circuit is applied to the all-zero state.
         args
@@ -663,7 +663,7 @@ class BackendCircuit:
 
         Parameters
         ----------
-        samples: int:
+        samples: int
             the number of samples to take
         circuit:
             the circuit to sample from.
